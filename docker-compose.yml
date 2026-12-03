@@ -1,0 +1,17 @@
+name: dnspin
+services:
+  backend:
+    build: ./backend
+    ports: ["12900:12900"]
+    volumes:
+      - dnspin_data:/data
+      - ./fixtures:/fixtures:ro
+    environment:
+      数据目录: /data
+      预置目录: /fixtures
+  frontend:
+    build: ./frontend
+    ports: ["7900:80"]
+    depends_on: [backend]
+volumes:
+  dnspin_data:

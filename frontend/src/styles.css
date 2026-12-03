@@ -1,0 +1,102 @@
+:root {
+  --沙: #f3ebe0;
+  --沙深: #e7d8c4;
+  --墨: #1c2422;
+  --青: #0f5c5a;
+  --青亮: #17807c;
+  --线: #c9b8a2;
+  --危: #a33b2a;
+  --卡: #fffaf3;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: "Figtree", system-ui, sans-serif;
+  color: var(--墨);
+  background:
+    radial-gradient(1200px 500px at 0% 0%, #dceceb 0%, transparent 55%),
+    linear-gradient(165deg, #efe4d4 0%, var(--沙) 45%, #e8dccb 100%);
+}
+.壳 { display: grid; grid-template-columns: 200px 1fr; min-height: 100%; }
+.轨 {
+  background: linear-gradient(180deg, #123836 0%, #0c2a28 100%);
+  color: #e8f3f2;
+  padding: 1.25rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-right: 1px solid #0a201f;
+}
+.品牌 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 0.6rem;
+}
+.品牌 small { display: block; font-family: Figtree, sans-serif; font-size: 0.72rem; opacity: 0.7; font-weight: 500; letter-spacing: 0.12em; margin-top: 0.25rem; }
+.轨 a {
+  color: #d5e8e6;
+  text-decoration: none;
+  padding: 0.55rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.轨 a:hover { background: rgba(255,255,255,0.06); }
+.轨 a.亮 { background: var(--青亮); color: #fff; font-weight: 600; }
+.主 { padding: 1.4rem 1.6rem 2rem; }
+.卡 {
+  background: var(--卡);
+  border: 1px solid var(--线);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;
+}
+h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.35rem;
+  margin: 0 0 0.85rem;
+  color: var(--青);
+}
+.行 { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+button {
+  font-family: inherit;
+  border: 1px solid var(--青);
+  background: var(--青);
+  color: #fff;
+  border-radius: 7px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+button.次 { background: transparent; color: var(--青); }
+button.珀 { background: #9a6b2f; border-color: #9a6b2f; }
+button:hover { filter: brightness(1.06); }
+.错 { color: var(--危); margin: 0.4rem 0 0.7rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border-bottom: 1px solid var(--线); padding: 0.45rem 0.4rem; text-align: left; }
+th { color: var(--青); font-weight: 700; background: rgba(15,92,90,0.06); }
+.徽 { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.徽 li {
+  background: var(--沙深);
+  border: 1px solid var(--线);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  min-width: 7rem;
+}
+.徽 b { display: block; font-size: 1.15rem; color: var(--青); }
+.徽 span { font-size: 0.78rem; opacity: 0.75; }
+.英雄 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 0.4rem;
+  color: var(--墨);
+}
+.副 { margin: 0 0 1rem; opacity: 0.78; max-width: 36rem; }
+@media (max-width: 820px) {
+  .壳 { grid-template-columns: 1fr; }
+  .轨 { flex-direction: row; flex-wrap: wrap; }
+}
