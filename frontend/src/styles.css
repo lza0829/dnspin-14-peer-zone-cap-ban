@@ -100,3 +100,143 @@ th { color: var(--青); font-weight: 700; background: rgba(15,92,90,0.06); }
   .壳 { grid-template-columns: 1fr; }
   .轨 { flex-direction: row; flex-wrap: wrap; }
 }
+
+/* ── 邻区禁借容：页叠 / 上限灯带 / 表单 / 反馈 / 样张 ───────────── */
+.页叠 { display: flex; flex-direction: column; gap: 1.1rem; }
+.邻禁卡 h2 { display: flex; flex-direction: column; gap: 0.28rem; }
+.副标 {
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #5c6b67;
+  opacity: 0.92;
+  line-height: 1.5;
+}
+.灯屏卡 { border-color: rgba(15, 92, 90, 0.45); }
+
+/* 上限灯带：画法只来自本区上限账，邻票不参与 */
+.灯组 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.7rem;
+  margin: 0.15rem 0 0.7rem;
+}
+.灯组.紧凑 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.灯空 { padding: 0.8rem 0.2rem; color: #6b7773; font-size: 0.9rem; }
+.上限灯卡 {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  border: 1px solid var(--线);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  background: linear-gradient(180deg, #fffdf8 0%, #f8efe2 100%);
+}
+.灯满卡 {
+  border-color: rgba(163, 59, 42, 0.55);
+  background: linear-gradient(180deg, #fdf1ee 0%, #f7e2dc 100%);
+}
+.灯余卡 { border-color: rgba(15, 92, 90, 0.4); }
+.灯点 {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: 0.32rem;
+  flex: none;
+}
+.灯点.灯满 {
+  background: radial-gradient(circle at 35% 30%, #e08a76, var(--危) 70%);
+  box-shadow: 0 0 10px rgba(163, 59, 42, 0.65);
+}
+.灯点.灯余 {
+  background: radial-gradient(circle at 35% 30%, #7fd0c4, var(--青亮) 70%);
+  box-shadow: 0 0 10px rgba(23, 128, 124, 0.55);
+}
+.灯体 { min-width: 0; }
+.灯区号 { font-size: 0.85rem; color: #43504c; }
+.灯区号 b { color: var(--墨); font-size: 0.95rem; }
+.灯区名 { opacity: 0.7; font-size: 0.78rem; }
+.灯数 { font-size: 1.15rem; line-height: 1.25; color: var(--墨); margin-top: 0.1rem; }
+.灯数 b { font-size: 1.6rem; color: var(--青); }
+.灯满卡 .灯数 b { color: var(--危); }
+.灯数 span { font-size: 0.95rem; opacity: 0.75; }
+.灯注 { font-size: 0.78rem; opacity: 0.82; margin-top: 0.18rem; line-height: 1.5; }
+
+.灯规 {
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #3d4a46;
+  background: rgba(15, 92, 90, 0.055);
+  border-left: 3px solid var(--青亮);
+  padding: 0.55rem 0.8rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0.1rem 0 0.9rem;
+}
+.链接 { color: var(--青); font-weight: 700; text-decoration: none; margin-left: 0.35rem; white-space: nowrap; }
+.链接:hover { text-decoration: underline; }
+
+/* 表单 */
+.表单行 { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; margin-bottom: 0.85rem; }
+.字段 { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: #4a5753; }
+.字段 > span { font-weight: 600; }
+.字段.宽 { flex: 1 1 180px; min-width: 170px; }
+input, select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--墨);
+  background: #fffdf8;
+  border: 1px solid var(--线);
+  border-radius: 7px;
+  padding: 0.45rem 0.6rem;
+  min-width: 7.5rem;
+}
+input:focus, select:focus { outline: 2px solid rgba(23, 128, 124, 0.35); border-color: var(--青亮); }
+.表单行 button { padding: 0.5rem 0.95rem; }
+button:disabled { opacity: 0.55; cursor: wait; }
+
+/* 判定反馈条 */
+.借禁反馈 { border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.88rem; line-height: 1.7; margin: 0.1rem 0 0.9rem; border: 1px solid; }
+.反馈红 { background: #fbeae6; border-color: rgba(163, 59, 42, 0.5); color: #7c2c1f; }
+.反馈绿 { background: #e6f4f1; border-color: rgba(15, 92, 90, 0.45); color: #0c4a48; }
+
+/* 小节标题与表格 */
+.小节题 {
+  font-size: 1.02rem;
+  color: var(--青);
+  margin: 1.15rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.题注 { font-size: 0.76rem; font-weight: 400; color: #6a7672; }
+.表滚 { overflow-x: auto; border: 1px solid var(--线); border-radius: 8px; background: #fffdf8; }
+.表滚 table { margin: 0; }
+.空行 { text-align: center; color: #7a8682; padding: 1.1rem 0.4rem !important; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.82rem; }
+.码签 {
+  display: inline-block;
+  background: rgba(163, 59, 42, 0.1);
+  color: var(--危);
+  border: 1px solid rgba(163, 59, 42, 0.35);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+tr.拒行 td { background: rgba(163, 59, 42, 0.05); }
+tr.拒行:hover td { background: rgba(163, 59, 42, 0.09); }
+tr.误绿行 td { background: rgba(154, 107, 47, 0.09); }
+.待跑 { color: #8a948f; font-size: 0.82rem; }
+.误绿 { color: var(--危); font-weight: 700; }
+
+.区筛 { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 400; color: #4a5753; margin-left: auto; }
+.区筛 select { min-width: 0; padding: 0.32rem 0.45rem; }
+.验收统计 { font-size: 0.78rem; color: var(--青); background: rgba(15, 92, 90, 0.08); border-radius: 999px; padding: 0.15rem 0.65rem; white-space: nowrap; }
+
+@media (max-width: 820px) {
+  .灯组 { grid-template-columns: 1fr; }
+  .区筛 { margin-left: 0; }
+  .题注 { width: 100%; }
+}

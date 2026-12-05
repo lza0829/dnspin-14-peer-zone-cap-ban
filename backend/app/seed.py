@@ -1,5 +1,7 @@
+import time
+
 from app.db import 连接
-from app.modules import 析钉栈
+from app.modules import 析钉栈, 邻区禁借容
 
 空桩说明 = {
     "半截回填回滚": "空桩待实装",
@@ -14,7 +16,7 @@ from app.modules import 析钉栈
     "只读格禁升": "空桩待实装",
     "序空洞搁置": "空桩待实装",
     "忙点扫废拒": "空桩待实装",
-    "邻区禁借容": "空桩待实装",
+    "邻区禁借容": "邻票禁耗本区上限；借禁条与上限账同事务（已实装）",
     "刷新半截收口": "空桩待实装",
     "寿期冻结写": "空桩待实装",
     "问询容量闸": "空桩待实装",
@@ -26,19 +28,53 @@ from app.modules import 析钉栈
     "同票核证": "空桩待实装"
 }
 
+# 已由本次交付实装的模块：空桩表态位翻成「实」。
+已实装 = {"邻区禁借容"}
+
+
+def _种子邻区默认场景(c) -> None:
+    """seed 邻区借上限场景：本区 Z-A 上限 4、已用 4（本区已满）。
+
+    幂等：账与期初流水已存在则不重置，避免重启把运行期自用计数打回。
+    """
+    ts = time.time()
+    本 = 邻区禁借容.默认本区号
+    邻区禁借容.种子区目录(c)
+    c.execute(
+        "INSERT OR IGNORE INTO 区上限账(本区号,上限,已用,版本,更新时) VALUES(?,?,?,1,?)",
+        (本, 4, 4, ts),
+    )
+    c.execute(
+        "INSERT OR IGNORE INTO 上限账流水(流水号,本区号,变动,变动后,票号,票型,条号,通道,态,时) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?)",
+        (f"期初-{本}", 本, 4, 4, "期初", 邻区禁借容.票型_本, None,
+         邻区禁借容.通道_上限账, "期初", ts),
+    )
+    c.execute(
+        "UPDATE 空桩 SET 说明=?, 态='实' WHERE 名='邻区禁借容'",
+        (空桩说明["邻区禁借容"],),
+    )
+    c.commit()
+
 
 def 初始化库() -> None:
     c = 连接()
     try:
         析钉栈.初始化(c)
         for 名, 说明 in 空桩说明.items():
+            态 = "实" if 名 in 已实装 else "空"
             c.execute(
                 "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",
-                (名, 说明, "空"),
+                (名, 说明, 态),
             )
+            if 名 in 已实装:
+                c.execute("UPDATE 空桩 SET 说明=?, 态='实' WHERE 名=?", (说明, 名))
         if c.execute("SELECT COUNT(*) FROM 权威源").fetchone()[0] == 0:
             析钉栈.清场归零(c)
         else:
             c.commit()
+        # 邻区禁借容：建表并种「本区已满」默认场景（与底座表同库共存）。
+        邻区禁借容.初始化(c)
+        _种子邻区默认场景(c)
     finally:
         c.close()
